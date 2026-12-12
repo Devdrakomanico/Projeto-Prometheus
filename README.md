@@ -1,11 +1,11 @@
 # Projeto Prometheus
 ## Episódio I | O Fim da Humanidade
-**D0.12 — Os Três Destinos**
+**Beta 0.1.1 | HUD Total**
 
 Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrevivência e investigação na estação Borealis-07, em 2027. HTML, CSS e JavaScript sem dependências externas; publicação futura via GitHub Pages.
 
 ## Executar
-Na raiz: `python -m http.server 8000` e abra http://localhost:8000. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. Cinco noites sequenciais e uma noite secreta são acessíveis pelos briefings do menu, com ameaças, recursos e investigação progressivos. O menu Arquivos recuperados abre a galeria permanente; Os três destinos abre a galeria de desfechos.
+No Windows, execute `INICIAR.bat` na pasta extraída (Python 3 necessário) e mantenha a janela aberta; endereço http://127.0.0.1:8765/. Alternativamente, na raiz: `python -m http.server 8765 --bind 127.0.0.1`. Use sempre o mesmo endereço e porta para preservar o armazenamento local. Evite abrir index.html diretamente por file://, pois fetch e compartilhamento de progresso entre páginas podem falhar. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. Cinco noites sequenciais e uma noite secreta são acessíveis pelos briefings do menu, com ameaças, recursos e investigação progressivos. O menu Arquivos recuperados abre a galeria permanente; Os três destinos abre a galeria de desfechos.
 
 ## Salvamento e acessibilidade
 Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT, redução de movimento, volumes e legendas de efeitos funcionam; a opção de sustos suaviza o som de derrota. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal de uma noite registra `completedNights` e libera a próxima conforme as regras da campanha; indicadores legados dos protótipos são mantidos por compatibilidade, sem conceder vitórias retroativas. D0.7 acrescenta `anomalyPrototypeCompleted` e `anomalyChoices` ao concluir um turno normal. D0.8 acrescenta `archiveRecords` e `archivePrototypeCompleted`; nova investigação limpa os registros de progresso, acervo e escolhas, incluindo `omegaRecords`, `omegaPriority`, `endingsUnlocked`, `lastEnding` e `bonusCompleted`.
@@ -86,6 +86,14 @@ Sintaxe JavaScript, normalização de salvamentos e oito verificações de naveg
 - Salvamentos anteriores preservam arquivos e vitórias, mas exigem nova vitória na quinta noite para conquistar um destino. Nenhum final é declarado canônico; teaser não define os acontecimentos do Episódio II.
 - 20 verificações de regras, 10 de integração de vitória, 5 de normalização e 12 da galeria simulada aprovadas. Quatro simulações completas a partir de um salvamento de teste com quatro vitórias: quinta noite três vezes (Renascimento, Evolução, Extinção), seguida da sexta; três destinos preservados, 21 registros, bônus concluído. Total: 51 verificações/simulações. Não houve teste humano nem validação visual/acústica real.
 - Fase D0.1–D0.12 implementada. Próxima fase: Beta 0.1, integração das artes, teste em navegador real, auditoria de interface, regressões e equilíbrio. GitHub Pages ainda não publicado.
+
+## Beta 0.1.1: HUD Total
+- `hud.css` reorganiza menu e partida em viewport fixo: menu de duas colunas, oito opções em grade; seleção de noites 3x2 no desktop, cards resumidos e briefing separado; tela operacional em grid vertical com HUD de quatro recursos, sala flexível e painel lateral de oito ações.
+- Portas, luz, duto, monitor, arquivos, gerador e isca permanecem no painel lateral, com status e atalhos. Câmeras e arquivos ocupam a área central; terminal tem rolagem interna, não empurra a página. Rádio e anomalias ficam em área lateral com overflow próprio. Alertas de ameaça e recursos ficam em faixa inferior; ajuda e briefing acessíveis em Atalhos / missão. Pausa, teste, reinício, áudio e menu no cabeçalho.
+- Corrigido ID duplicado `light` do gradiente SVG e botão de iluminação. Foco da tela de vitória não é mais forçado a cada renderização se o usuário já está em um controle da sobreposição.
+- `INICIAR.bat` inicia servidor local ligado apenas a 127.0.0.1:8765. Requer Python 3; não testado em Windows. A tela identifica abertura por file:// quando a configuração falha. O armazenamento é por origem do navegador; progresso de file:// ou porta antiga não migra automaticamente.
+- 12 verificações estruturais/sintáticas, 6 de navegação simulada e 13 de interação HUD simulada aprovadas (31). Alvos de viewport: 1366x768, 1600x900, 1920x1080, com adaptação compacta; medições visuais reais ainda pendentes, pois o ambiente de testes não conseguiu baixar o repositório para o Chromium local. Em telas pequenas, rolagem interna pode ser necessária. Arte e proporção da cena ainda provisórias; não altera mecânicas nem regras de progressão.
+- Próximo: testar em navegador real, ajustar proporções e integrar artes. Galeria de arquivos e finais fora do turno ainda usam seus layouts anteriores, com rolagem permitida.
 
 ## Assets
 Extraia a pasta assets/ do pacote Prometheus_D01_Assets.zip na raiz. O manifesto identifica as imagens e os nomes originais. Os binários não estão neste checkpoint. Não carregar todo o acervo no início; usar carregamento sob demanda. Arte base fixa; portas, luzes e efeitos em camadas. Imagens com datas impressas são referências, não feeds em tempo real.
