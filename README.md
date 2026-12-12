@@ -1,14 +1,14 @@
 # Projeto Prometheus
 ## Episódio I | O Fim da Humanidade
-**D0.11 — Cinco Noites**
+**D0.12 — Os Três Destinos**
 
 Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrevivência e investigação na estação Borealis-07, em 2027. HTML, CSS e JavaScript sem dependências externas; publicação futura via GitHub Pages.
 
 ## Executar
-Na raiz: `python -m http.server 8000` e abra http://localhost:8000. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. Cinco noites sequenciais e uma noite secreta são acessíveis pelos briefings do menu, com ameaças, recursos e investigação progressivos. O menu Arquivos recuperados abre a galeria permanente.
+Na raiz: `python -m http.server 8000` e abra http://localhost:8000. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. Cinco noites sequenciais e uma noite secreta são acessíveis pelos briefings do menu, com ameaças, recursos e investigação progressivos. O menu Arquivos recuperados abre a galeria permanente; Os três destinos abre a galeria de desfechos.
 
 ## Salvamento e acessibilidade
-Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT, redução de movimento, volumes e legendas de efeitos funcionam; a opção de sustos suaviza o som de derrota. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal de uma noite registra `completedNights` e libera a próxima conforme as regras da campanha; indicadores legados dos protótipos são mantidos por compatibilidade, sem conceder vitórias retroativas. D0.7 acrescenta `anomalyPrototypeCompleted` e `anomalyChoices` ao concluir um turno normal. D0.8 acrescenta `archiveRecords` e `archivePrototypeCompleted`; nova investigação limpa os registros de progresso, acervo e escolhas, incluindo os novos campos `omegaRecords` e `omegaPriority`.
+Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT, redução de movimento, volumes e legendas de efeitos funcionam; a opção de sustos suaviza o som de derrota. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal de uma noite registra `completedNights` e libera a próxima conforme as regras da campanha; indicadores legados dos protótipos são mantidos por compatibilidade, sem conceder vitórias retroativas. D0.7 acrescenta `anomalyPrototypeCompleted` e `anomalyChoices` ao concluir um turno normal. D0.8 acrescenta `archiveRecords` e `archivePrototypeCompleted`; nova investigação limpa os registros de progresso, acervo e escolhas, incluindo `omegaRecords`, `omegaPriority`, `endingsUnlocked`, `lastEnding` e `bonusCompleted`.
 
 ## Validação D0.2
 Sintaxe JavaScript, normalização de salvamentos e oito verificações de navegação/persistência com DOM e armazenamento simulados passaram. Teste visual e execução em navegador real continuam pendentes.
@@ -80,6 +80,13 @@ Sintaxe JavaScript, normalização de salvamentos e oito verificações de naveg
 - 15 verificações de campanha, 26 do operador, 5 de normalização, 4 de disponibilidade de arquivos e 10 de menu simulado aprovadas. Seis simulações sequenciais de turno foram vencidas, com todos os 11 registros comuns e 10 Ômega preservados até a noite 5. Noite 6: 23 aproximações repelidas, 57,9% energia após reserva do gerador, 55% integridade, 100% ar. Total: 66 verificações/simulações. Estratégia automatizada não equivale a teste humano; dificuldade e apresentação ainda precisam de validação.
 - Finais Extinção, Renascimento e Evolução, arte definitiva, publicação GitHub Pages e validação humana pendentes.
 
+## D0.12: Os Três Destinos
+- `endings.js` decide o desfecho ao concluir normalmente a quinta noite. Extinção é o padrão (prioridade verdade ou requisitos alternativos incompletos); Renascimento exige 10 Ômega, prioridade buscar sobreviventes, P-007 e VHS-03; Evolução exige 10 Ômega, prioridade investigar consciência, P-005, VHS-02 e resposta registrada à transmissão X-00a. Uma vitória na quinta noite após mudar escolhas pode conquistar outro final sem apagar os anteriores.
+- `endings.html` apresenta a galeria de três destinos, quatro quadros legendados por final, reprodução manual ou automática, áudio procedural e narração sintética opcionais, créditos e teaser de 2077. Apenas destinos conquistados são exibidos. O sexto turno é independente; registra conquista bônus sem alterar o último final. Derrota e teste acelerado não concedem finais.
+- Salvamentos anteriores preservam arquivos e vitórias, mas exigem nova vitória na quinta noite para conquistar um destino. Nenhum final é declarado canônico; teaser não define os acontecimentos do Episódio II.
+- 20 verificações de regras, 10 de integração de vitória, 5 de normalização e 12 da galeria simulada aprovadas. Quatro simulações completas a partir de um salvamento de teste com quatro vitórias: quinta noite três vezes (Renascimento, Evolução, Extinção), seguida da sexta; três destinos preservados, 21 registros, bônus concluído. Total: 51 verificações/simulações. Não houve teste humano nem validação visual/acústica real.
+- Fase D0.1–D0.12 implementada. Próxima fase: Beta 0.1, integração das artes, teste em navegador real, auditoria de interface, regressões e equilíbrio. GitHub Pages ainda não publicado.
+
 ## Assets
 Extraia a pasta assets/ do pacote Prometheus_D01_Assets.zip na raiz. O manifesto identifica as imagens e os nomes originais. Os binários não estão neste checkpoint. Não carregar todo o acervo no início; usar carregamento sob demanda. Arte base fixa; portas, luzes e efeitos em camadas. Imagens com datas impressas são referências, não feeds em tempo real.
 
@@ -91,4 +98,4 @@ D0.1 estrutura e dados; D0.2 menu e configurações; D0.3 escritório e relógio
 Cinco noites de 8–12 min (provisório), sexta bônus. Finais Extinção, Renascimento e Evolução. Nenhum final canônico definido para o segundo episódio.
 
 ## Pendências
-Revisão de arte e cronologia, depósito CAM 07, camadas de portas abertas, representação E-03 (usar prancha), validação acústica e visual, acessibilidade, testes humanos em navegador real e finais. Não considerar referências estáticas como gameplay concluído.
+Revisão de arte e cronologia, depósito CAM 07, camadas de portas abertas, representação E-03 (usar prancha), validação acústica e visual, acessibilidade, testes humanos em navegador real, polimento audiovisual e publicação. Não considerar referências estáticas como gameplay concluído.
