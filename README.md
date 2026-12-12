@@ -1,6 +1,6 @@
 # Projeto Prometheus
 ## Episódio I | O Fim da Humanidade
-**D0.4 — Os Olhos da Estação**
+**D0.5 — Energia Vital**
 
 Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrevivência e investigação na estação Borealis-07, em 2027. HTML, CSS e JavaScript sem dependências externas; publicação futura via GitHub Pages.
 
@@ -26,6 +26,13 @@ Sintaxe JavaScript, normalização de salvamentos e oito verificações de naveg
 - O mapa usa as conexões da configuração do episódio. As sete câmeras possuem esquemas gráficos próprios e carregam imagens locais quando presentes. CAM 07 ainda não possui fotografia. As imagens são registros de referência, não vídeo ao vivo.
 - Transição de 0,55 s e interferência simulada de 2 s a cada 45 s de turno, sem flashes rápidos. Parâmetros iniciais documentados na configuração; implementação ainda usa constantes equivalentes no código.
 - 13 verificações de lógica e 20 de interação com DOM e armazenamento simulados passaram; sintaxe validada. Teste visual em navegador real pendente. Sem inimigos, falhas reais de equipamento ou consumo elétrico até os blocos seguintes.
+
+## D0.5: recursos de sobrevivência
+- Energia, ar e integridade agora são estados reais, iniciados em 100%. Portas fechadas, iluminação, monitor, visão noturna e duto bloqueado aumentam consumo.
+- B bloqueia/libera o duto; bloquear reduz ar, liberar com energia recupera ar. G reinicia o gerador quando energia é de até 70%, uma vez por turno. O ciclo de 8 segundos de referência desliga equipamentos e abre portas; ao concluir recupera até 35 pontos de energia (limitado a 100%).
+- Apagão derruba câmeras, abre portas e reduz integridade e ar. Sem recuperação em 20 segundos de referência, ou ao esgotar ar/integridade, o turno falha. Alertas visuais ativos; áudio ainda pendente.
+- Modo teste de 30 s escala os recursos em relação ao turno de 600 s e não salva conclusão. Pausa interrompe também consumo e reinício. A derrota não desbloqueia noites.
+- 20 verificações de lógica e 20 de interação simulada passaram. Validação sintática concluída; teste visual em navegador real e calibração de dificuldade pendentes. Os valores de equilíbrio estão documentados no JSON, mas ainda são constantes equivalentes no código. Infectados ainda não implementados.
 
 ## Assets
 Extraia a pasta assets/ do pacote Prometheus_D01_Assets.zip na raiz. O manifesto identifica as imagens e os nomes originais. Os binários não estão neste checkpoint. Não carregar todo o acervo no início; usar carregamento sob demanda. Arte base fixa; portas, luzes e efeitos em camadas. Imagens com datas impressas são referências, não feeds em tempo real.
