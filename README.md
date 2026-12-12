@@ -1,6 +1,6 @@
 # Projeto Prometheus
 ## Episódio I | O Fim da Humanidade
-**D0.8 — A Verdade Enterrada**
+**D0.9 — Nível Ômega**
 
 Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrevivência e investigação na estação Borealis-07, em 2027. HTML, CSS e JavaScript sem dependências externas; publicação futura via GitHub Pages.
 
@@ -8,7 +8,7 @@ Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrev
 Na raiz: `python -m http.server 8000` e abra http://localhost:8000. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. A Noite 01 possui um protótipo de sobrevivência acessível pelo briefing, com recursos, seis ameaças físicas, eventos especiais e investigação. O menu Arquivos recuperados abre a galeria permanente. As demais noites permanecem bloqueadas.
 
 ## Salvamento e acessibilidade
-Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT e redução de movimento funcionam; volumes, legendas e sustos são preferências para implementação futura. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal do protótipo registra `prototypeCompleted` e mantém `operatorTrainingCompleted` por compatibilidade, sem liberar outras noites. D0.7 acrescenta `anomalyPrototypeCompleted` e `anomalyChoices` ao concluir um turno normal. D0.8 acrescenta `archiveRecords` e `archivePrototypeCompleted`; nova investigação limpa os registros de progresso, acervo e escolhas.
+Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT e redução de movimento funcionam; volumes, legendas e sustos são preferências para implementação futura. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal do protótipo registra `prototypeCompleted` e mantém `operatorTrainingCompleted` por compatibilidade, sem liberar outras noites. D0.7 acrescenta `anomalyPrototypeCompleted` e `anomalyChoices` ao concluir um turno normal. D0.8 acrescenta `archiveRecords` e `archivePrototypeCompleted`; nova investigação limpa os registros de progresso, acervo e escolhas, incluindo os novos campos `omegaRecords` e `omegaPriority`.
 
 ## Validação D0.2
 Sintaxe JavaScript, normalização de salvamentos e oito verificações de navegação/persistência com DOM e armazenamento simulados passaram. Teste visual e execução em navegador real continuam pendentes.
@@ -56,6 +56,14 @@ Sintaxe JavaScript, normalização de salvamentos e oito verificações de naveg
 - Vitória normal preserva registros, combinando novos IDs com o acervo anterior. Derrota, reinício e teste acelerado não persistem as descobertas da sessão. `archive.html` oferece galeria fora do turno, com cronologia, documentos, fitas legendadas e bestiário sem relógio. Bestiário é briefing acessível desde o início.
 - Índice Ômega lista as dez entradas, sem acesso aos conteúdos até D0.9. VHS são reconstituições textuais animadas, não vídeos históricos nem gravações de voz. Arte original e áudio ainda não integrados.
 - 12 verificações de catálogo, 15 de lógica de integração, 18 de interação em DOM simulado, 1 de normalização e 1 de ordenação aprovadas; 1 simulação integrada concluiu 11/11 registros e 17 aproximações repelidas, ~52,7% energia, 64% integridade e 100% ar. Não é teste humano. Validação visual em navegador real e balanceamento pendentes.
+
+## D0.9: Nível Ômega
+- `omega.js` contém 10 arquivos ficcionais, de OMEGA-001 a OMEGA-010. Aba Nível Ômega do terminal (F), com enigmas sequenciais, pré-requisitos de registros comuns, pistas e respostas tolerantes a acentos, espaços e pontuação. Respostas erradas não consomem energia adicional nem desbloqueiam conteúdo; o turno continua.
+- Ao liberar OMEGA-010, escolha uma prioridade: preservar a verdade, buscar sobreviventes ou investigar a consciência. São dados preparatórios para D0.12, não finais implementados. Nenhuma confirmação de origem X-99 ou autenticidade de 000.1.
+- Novos arquivos e prioridade são preservados apenas após vitória normal; mesclagem com acervo anterior, sem duplicação. Modo acelerado e derrota não alteram progresso. Galeria permanente permite consultar arquivos Ômega já preservados, sem resolver novos enigmas.
+- Autenticação é mecânica ficcional em JavaScript cliente, não criptografia real. Atalhos de gameplay não capturam letras digitadas no campo de resposta.
+- 21 verificações do catálogo, 14 de integração, 9 de interface simulada, 2 de normalização de salvamento e 1 simulação completa aprovadas (47 verificações). Simulação automatizada: 11/11 registros comuns, 10/10 Ômega, prioridade buscar sobreviventes, 17 aproximações repelidas, energia ~52,7%, integridade 64%, ar 100%. Não equivale a teste humano de enigmas.
+- Áudio, arte definitiva, teste visual em navegador real, campanha e finais pendentes. Os documentos incluem alegações e fragmentos não autenticados; novas revelações canônicas ficam reservadas.
 
 ## Assets
 Extraia a pasta assets/ do pacote Prometheus_D01_Assets.zip na raiz. O manifesto identifica as imagens e os nomes originais. Os binários não estão neste checkpoint. Não carregar todo o acervo no início; usar carregamento sob demanda. Arte base fixa; portas, luzes e efeitos em camadas. Imagens com datas impressas são referências, não feeds em tempo real.
