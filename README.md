@@ -1,6 +1,6 @@
 # Projeto Prometheus
 ## Episódio I | O Fim da Humanidade
-**D0.3 — O Operador**
+**D0.4 — Os Olhos da Estação**
 
 Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrevivência e investigação na estação Borealis-07, em 2027. HTML, CSS e JavaScript sem dependências externas; publicação futura via GitHub Pages.
 
@@ -19,6 +19,13 @@ Sintaxe JavaScript, normalização de salvamentos e oito verificações de naveg
 - Sem ameaças, consumo de energia ou danos nesta versão: indicadores marcados como demonstrativos.
 - Arte local opcional; fallback SVG e camadas provisórias. Alinhamento definitivo das portas com a fotografia ainda pendente.
 - 11 testes de lógica e 12 testes de interação com DOM simulado passaram, além da validação sintática. Teste visual em navegador real ainda pendente.
+
+## D0.4: vigilância
+- Abra ou recolha o monitor com C ou pelo botão da central. Selecione CAM 01–07 pelo mapa, pelos botões ou pelas teclas 1–7. V alterna o filtro de visão noturna.
+- O turno continua enquanto o monitor está aberto; portas e iluminação são operadas na central. Esc pausa o relógio e o monitor. Reiniciar restaura CAM 01 e desativa o filtro.
+- O mapa usa as conexões da configuração do episódio. As sete câmeras possuem esquemas gráficos próprios e carregam imagens locais quando presentes. CAM 07 ainda não possui fotografia. As imagens são registros de referência, não vídeo ao vivo.
+- Transição de 0,55 s e interferência simulada de 2 s a cada 45 s de turno, sem flashes rápidos. Parâmetros iniciais documentados na configuração; implementação ainda usa constantes equivalentes no código.
+- 13 verificações de lógica e 20 de interação com DOM e armazenamento simulados passaram; sintaxe validada. Teste visual em navegador real pendente. Sem inimigos, falhas reais de equipamento ou consumo elétrico até os blocos seguintes.
 
 ## Assets
 Extraia a pasta assets/ do pacote Prometheus_D01_Assets.zip na raiz. O manifesto identifica as imagens e os nomes originais. Os binários não estão neste checkpoint. Não carregar todo o acervo no início; usar carregamento sob demanda. Arte base fixa; portas, luzes e efeitos em camadas. Imagens com datas impressas são referências, não feeds em tempo real.
