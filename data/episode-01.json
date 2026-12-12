@@ -1,0 +1,99 @@
+{
+  "version": "D0.1",
+  "episode": 1,
+  "setting": {
+    "year": 2027,
+    "station": "Borealis-07"
+  },
+  "night": {
+    "startHour": 0,
+    "endHour": 6,
+    "durationSeconds": 600
+  },
+  "cameras": [
+    {
+      "id": "01",
+      "name": "Corredor leste",
+      "asset": "assets/gameplay/cameras/cam-01-east.webp",
+      "links": [
+        "02",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Corredor oeste",
+      "asset": "assets/gameplay/cameras/cam-02-west-reference.webp",
+      "links": [
+        "01",
+        "06",
+        "07"
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Ventilação",
+      "asset": "assets/gameplay/cameras/cam-03-vent.webp",
+      "links": [
+        "04",
+        "05"
+      ]
+    },
+    {
+      "id": "04",
+      "name": "Gerador",
+      "asset": "assets/gameplay/cameras/cam-04-generator.webp",
+      "links": [
+        "01",
+        "03"
+      ]
+    },
+    {
+      "id": "05",
+      "name": "Laboratório",
+      "asset": "assets/gameplay/cameras/cam-05-lab-reference.webp",
+      "links": [
+        "01",
+        "03"
+      ]
+    },
+    {
+      "id": "06",
+      "name": "Exterior",
+      "asset": "assets/gameplay/cameras/cam-06-exterior-reference.webp",
+      "links": [
+        "02"
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Depósito",
+      "asset": null,
+      "links": [
+        "02"
+      ]
+    }
+  ],
+  "office": "assets/gameplay/office/base.webp",
+  "officeAccess": {
+    "east": "01",
+    "west": "02",
+    "vent": "03"
+  },
+  "nights": [
+    "O Despertar",
+    "Eles Estão Aqui",
+    "A Guerra dos Mortos",
+    "O Paciente 000.1",
+    "O Fim da Humanidade",
+    "Protocolo Ômega"
+  ],
+  "endings": [
+    "Extinção",
+    "Renascimento",
+    "Evolução"
+  ],
+  "saveKey": "prometheus.ep1.v1",
+  "notes": "Topologia e duração provisórias; não representam uma planta real. Assets com referência exigem revisão antes do release."
+}
