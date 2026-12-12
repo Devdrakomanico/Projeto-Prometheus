@@ -1,5 +1,5 @@
 {
-  "version": "D0.4",
+  "version": "D0.5",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -112,5 +112,37 @@
     "nightVision": "visual-filter",
     "assetFallback": "schematic",
     "clockRunsWhileOpen": true
+  },
+  "resources": {
+    "referenceDurationSeconds": 600,
+    "initial": {
+      "energy": 100,
+      "air": 100,
+      "integrity": 100
+    },
+    "energyPerReferenceSecond": {
+      "base": 0.055,
+      "light": 0.025,
+      "eachClosedDoor": 0.1,
+      "monitor": 0.06,
+      "nightVision": 0.045,
+      "blockedVent": 0.035
+    },
+    "airPerReferenceSecond": {
+      "blockedOrUnpowered": -0.55,
+      "openPowered": 0.8
+    },
+    "blackout": {
+      "limitReferenceSeconds": 20,
+      "integrityLossPerReferenceSecond": 1,
+      "doorsFailOpen": true
+    },
+    "generator": {
+      "reserveUses": 1,
+      "recovery": 35,
+      "rebootReferenceSeconds": 8,
+      "maximumEnergyToActivate": 70
+    },
+    "notes": "Valores provisórios. O modo teste de 30 s acelera os recursos proporcionalmente. Constantes equivalentes ainda estão no código."
   }
 }
