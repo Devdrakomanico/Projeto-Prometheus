@@ -1,5 +1,5 @@
 {
-  "version": "D0.3",
+  "version": "D0.4",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -102,5 +102,15 @@
     "acceleratedSeconds": 30,
     "completionField": "operatorTrainingCompleted",
     "unlockCampaign": false
+  },
+  "surveillance": {
+    "enabled": true,
+    "initialCamera": "01",
+    "switchSeconds": 0.55,
+    "interferenceEverySeconds": 45,
+    "interferenceDurationSeconds": 2,
+    "nightVision": "visual-filter",
+    "assetFallback": "schematic",
+    "clockRunsWhileOpen": true
   }
 }
