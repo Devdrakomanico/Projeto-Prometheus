@@ -1,5 +1,5 @@
 {
-  "version": "D0.6",
+  "version": "D0.7",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -100,7 +100,7 @@
     "night": 1,
     "enabled": true,
     "acceleratedSeconds": 120,
-    "completionField": "prototypeCompleted",
+    "completionField": "anomalyPrototypeCompleted",
     "unlockCampaign": false
   },
   "surveillance": {
@@ -211,8 +211,94 @@
         "access": "west",
         "alternateAccess": "east",
         "maxWatchDelayPerNode": 8
+      },
+      {
+        "id": "M-01",
+        "first": 125,
+        "route": [
+          "07",
+          "02"
+        ],
+        "step": 22,
+        "warning": 20,
+        "hold": 5,
+        "cooldown": 210,
+        "damage": 18,
+        "access": "west",
+        "lureEnergyCost": 5,
+        "lureNoiseSeconds": 8
+      },
+      {
+        "id": "M-05",
+        "first": 265,
+        "route": [
+          "06",
+          "02"
+        ],
+        "step": 20,
+        "warning": 18,
+        "hold": 5,
+        "cooldown": 155,
+        "damage": 4,
+        "access": "west",
+        "quietDefense": true,
+        "highNoiseSpeedMultiplier": 1.6
       }
     ],
     "notes": "Tempos em segundos de referência; dados documentais, constantes equivalentes no código. Rotas determinísticas; apenas protótipo da Noite 01, não campanha balanceada."
+  },
+  "anomalies": {
+    "schedule": [
+      {
+        "at": 116,
+        "id": "M-04a",
+        "kind": "sabotage",
+        "cam": "02",
+        "length": 28
+      },
+      {
+        "at": 200,
+        "id": "M-03a",
+        "kind": "silent",
+        "length": 36
+      },
+      {
+        "at": 323,
+        "id": "X-00a",
+        "kind": "lucid",
+        "length": 62
+      },
+      {
+        "at": 390,
+        "id": "X-99a",
+        "kind": "unknown",
+        "cam": "05",
+        "length": 28
+      },
+      {
+        "at": 410,
+        "id": "M-04b",
+        "kind": "sabotage",
+        "cam": "05",
+        "length": 28
+      },
+      {
+        "at": 465,
+        "id": "M-03b",
+        "kind": "silent",
+        "length": 36
+      }
+    ],
+    "restoreEnergyCost": 2,
+    "noise": {
+      "monitor": 1,
+      "eachClosedDoor": 2,
+      "blockedVent": 1,
+      "generator": 4,
+      "lure": 4,
+      "highThreshold": 2
+    },
+    "saveField": "anomalyChoices",
+    "notes": "Agenda determinística e parâmetros de referência documentados; constantes equivalentes no código. Paciente 000.1 é origem alegada, não autenticada. Eventos não determinam finais nesta versão."
   }
 }
