@@ -1,5 +1,5 @@
 {
-  "version": "D0.9",
+  "version": "D0.10",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -324,5 +324,25 @@
       "unlockPolicy": "Sequential puzzles require recovered common records. Solve during a powered normal or test turn with archive open. Only a normal victory persists discoveries and priority; gallery is read-only.",
       "notes": "Fictional authentication in client-side JavaScript, not real encryption. Priority prepares endings, does not trigger them."
     }
+  },
+  "audio": {
+    "engine": "audio.js",
+    "method": "Web Audio API procedural synthesis",
+    "activation": "Explicit user gesture per page",
+    "channels": [
+      "master",
+      "music",
+      "effects"
+    ],
+    "defaults": {
+      "master": 70,
+      "music": 50,
+      "effects": 75
+    },
+    "spatial": "Stereo panning when supported",
+    "speech": "Optional browser-provided Portuguese speech synthesis; no recorded actors",
+    "accessibility": "Optional captions for effects, essential visual warnings retained, reduced defeat sound when jumpscares disabled",
+    "lifecycle": "Pause, hidden tab, restart and page exit stop or mute sounds",
+    "assets": "No downloaded sound files; VHS reconstructed text with synthesized noise"
   }
 }
