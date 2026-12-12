@@ -1,14 +1,14 @@
 # Projeto Prometheus
 ## Episódio I | O Fim da Humanidade
-**D0.6 — Eles Estão Aqui**
+**D0.7 — As Anomalias**
 
 Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrevivência e investigação na estação Borealis-07, em 2027. HTML, CSS e JavaScript sem dependências externas; publicação futura via GitHub Pages.
 
 ## Executar
-Na raiz: `python -m http.server 8000` e abra http://localhost:8000. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. A Noite 01 possui um protótipo de sobrevivência acessível pelo briefing, com recursos e quatro infectados. As demais noites permanecem bloqueadas.
+Na raiz: `python -m http.server 8000` e abra http://localhost:8000. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. A Noite 01 possui um protótipo de sobrevivência acessível pelo briefing, com recursos, seis ameaças físicas e eventos especiais. As demais noites permanecem bloqueadas.
 
 ## Salvamento e acessibilidade
-Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT e redução de movimento funcionam; volumes, legendas e sustos são preferências para implementação futura. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal do protótipo registra `prototypeCompleted` e mantém `operatorTrainingCompleted` por compatibilidade, sem liberar outras noites. Nova investigação limpa ambos os registros.
+Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT e redução de movimento funcionam; volumes, legendas e sustos são preferências para implementação futura. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal do protótipo registra `prototypeCompleted` e mantém `operatorTrainingCompleted` por compatibilidade, sem liberar outras noites. D0.7 acrescenta `anomalyPrototypeCompleted` e `anomalyChoices` ao concluir um turno normal. Nova investigação limpa os registros de progresso e escolhas.
 
 ## Validação D0.2
 Sintaxe JavaScript, normalização de salvamentos e oito verificações de navegação/persistência com DOM e armazenamento simulados passaram. Teste visual e execução em navegador real continuam pendentes.
@@ -41,6 +41,14 @@ Sintaxe JavaScript, normalização de salvamentos e oito verificações de naveg
 - As ameaças avançam durante monitoramento e reinicialização do gerador; pausas congelam IA e recursos. Modo teste agora dura 120 s, sem salvar vitória. Turno normal de 600 s.
 - 18 verificações de lógica, 12 de interação em DOM simulado e 3 simulações completas com passos de 0,2/0,5/1 s aprovadas. Nas três simulações, 13 aproximações repelidas, energia final ~63%, integridade 64%, ar 100%, usando defesas sob demanda e luz desligada. Não equivale a teste humano.
 - IA determinística, silhuetas provisórias, equilíbrio e validação em navegador real pendentes. D0.7 acrescentará anomalias. Campanha completa e dificuldade progressiva ficam para D0.11.
+
+## D0.7: anomalias e terror psicológico
+- M-01 Colosso: rota depósito/oeste; contenção causa 18 pontos de dano, ou desvie com H durante a aproximação (5 pontos de energia e 8 segundos de ruído elevado).
+- M-05 Bestial: reage ao ruído de equipamentos e isca, avança 1,6x em ruído alto. Silêncio ou porta oeste repelem; porta causa 4 pontos de dano. O ruído é uma variável simulada, não captura microfone.
+- M-03 Silencioso: solicita acesso pelo rádio, credencial revogada após verificação. Negar ou ignorar é seguro; autorizar provoca derrota. X-00: mensagem de origem alegada 000.1, responder ou arquivar registra a escolha, sem definir finais.
+- M-04 Amalgamado: sabotagem temporária de CAM 02/05, sem silhuetas visíveis no canal afetado. Restaure no monitor por 2 pontos de energia ou aguarde 28 segundos de referência. X-99: pacote falso de segurança na CAM 05, explicitamente não autenticado, sem ocultar alertas reais.
+- Agenda e rotas determinísticas no protótipo. Eventos, ruído e IA pausam com o turno. Reinício limpa escolhas da sessão; vitória normal salva escolhas; teste acelerado não salva. Áudio, artes definitivas, narrativa dos finais e demais noites pendentes.
+- 29 verificações de lógica, 20 de interação com DOM simulado, 1 de normalização de salvamento e 3 simulações completas aprovadas. Estratégia automatizada: 17 aproximações repelidas, energia final ~53%, integridade 64%, ar 100%. Teste humano em navegador real e dificuldade ainda pendentes.
 
 ## Assets
 Extraia a pasta assets/ do pacote Prometheus_D01_Assets.zip na raiz. O manifesto identifica as imagens e os nomes originais. Os binários não estão neste checkpoint. Não carregar todo o acervo no início; usar carregamento sob demanda. Arte base fixa; portas, luzes e efeitos em camadas. Imagens com datas impressas são referências, não feeds em tempo real.
