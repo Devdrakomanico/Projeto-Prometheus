@@ -1,5 +1,5 @@
 {
-  "version": "D0.8",
+  "version": "D0.9",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -311,6 +311,18 @@
     "completionField": "archivePrototypeCompleted",
     "unlockPolicy": "Reference turn time; remote records require matching camera with stable signal; terminal records require open terminal.",
     "persistence": "Normal victory merges recovered IDs with prior archive. Failed and accelerated runs do not persist discoveries.",
-    "omega": "locked-until-D0.9"
+    "omega": {
+      "catalog": "omega.js",
+      "entries": 10,
+      "saveField": "omegaRecords",
+      "priorityField": "omegaPriority",
+      "priorities": [
+        "truth",
+        "survivors",
+        "evolution"
+      ],
+      "unlockPolicy": "Sequential puzzles require recovered common records. Solve during a powered normal or test turn with archive open. Only a normal victory persists discoveries and priority; gallery is read-only.",
+      "notes": "Fictional authentication in client-side JavaScript, not real encryption. Priority prepares endings, does not trigger them."
+    }
   }
 }
