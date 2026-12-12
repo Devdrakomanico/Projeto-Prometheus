@@ -1,5 +1,5 @@
 {
-  "version": "D0.5",
+  "version": "D0.6",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -99,8 +99,8 @@
   "training": {
     "night": 1,
     "enabled": true,
-    "acceleratedSeconds": 30,
-    "completionField": "operatorTrainingCompleted",
+    "acceleratedSeconds": 120,
+    "completionField": "prototypeCompleted",
     "unlockCampaign": false
   },
   "surveillance": {
@@ -143,6 +143,76 @@
       "rebootReferenceSeconds": 8,
       "maximumEnergyToActivate": 70
     },
-    "notes": "Valores provisórios. O modo teste de 30 s acelera os recursos proporcionalmente. Constantes equivalentes ainda estão no código."
+    "notes": "Valores provisórios. O modo teste de 120 s acelera recursos e IA proporcionalmente. Constantes equivalentes ainda estão no código."
+  },
+  "enemies": {
+    "mode": "prototype",
+    "referenceDurationSeconds": 600,
+    "types": [
+      {
+        "id": "E-01",
+        "first": 34,
+        "route": [
+          "06",
+          "02"
+        ],
+        "step": 17,
+        "warning": 15,
+        "hold": 4,
+        "cooldown": 100,
+        "damage": 0,
+        "access": "west"
+      },
+      {
+        "id": "E-02",
+        "first": 95,
+        "route": [
+          "05",
+          "01"
+        ],
+        "step": 11,
+        "warning": 12,
+        "hold": 3,
+        "cooldown": 123,
+        "damage": 9,
+        "access": "east"
+      },
+      {
+        "id": "M-02",
+        "first": 168,
+        "route": [
+          "04",
+          "03"
+        ],
+        "step": 14,
+        "warning": 16,
+        "hold": 4,
+        "cooldown": 113,
+        "damage": 0,
+        "access": "vent"
+      },
+      {
+        "id": "E-03",
+        "first": 228,
+        "route": [
+          "05",
+          "01",
+          "02"
+        ],
+        "alternateRoute": [
+          "05",
+          "01"
+        ],
+        "step": 18,
+        "warning": 15,
+        "hold": 4,
+        "cooldown": 142,
+        "damage": 0,
+        "access": "west",
+        "alternateAccess": "east",
+        "maxWatchDelayPerNode": 8
+      }
+    ],
+    "notes": "Tempos em segundos de referência; dados documentais, constantes equivalentes no código. Rotas determinísticas; apenas protótipo da Noite 01, não campanha balanceada."
   }
 }
