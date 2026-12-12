@@ -1,5 +1,5 @@
 {
-  "version": "D0.2",
+  "version": "D0.3",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -95,5 +95,12 @@
     "Evolução"
   ],
   "saveKey": "prometheus.ep1.v1",
-  "notes": "Topologia e duração provisórias; não representam uma planta real. Assets com referência exigem revisão antes do release."
+  "notes": "Topologia e duração provisórias; não representam uma planta real. Assets com referência exigem revisão antes do release.",
+  "training": {
+    "night": 1,
+    "enabled": true,
+    "acceleratedSeconds": 30,
+    "completionField": "operatorTrainingCompleted",
+    "unlockCampaign": false
+  }
 }
