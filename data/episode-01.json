@@ -1,5 +1,5 @@
 {
-  "version": "D0.7",
+  "version": "D0.8",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -100,7 +100,7 @@
     "night": 1,
     "enabled": true,
     "acceleratedSeconds": 120,
-    "completionField": "anomalyPrototypeCompleted",
+    "completionField": "archivePrototypeCompleted",
     "unlockCampaign": false
   },
   "surveillance": {
@@ -300,5 +300,17 @@
     },
     "saveField": "anomalyChoices",
     "notes": "Agenda determinística e parâmetros de referência documentados; constantes equivalentes no código. Paciente 000.1 é origem alegada, não autenticada. Eventos não determinam finais nesta versão."
+  },
+  "investigation": {
+    "catalog": "archive.js",
+    "gallery": "archive.html",
+    "documents": 8,
+    "vhs": "captioned textual reconstruction; no original footage or sound",
+    "bestiary": 10,
+    "saveField": "archiveRecords",
+    "completionField": "archivePrototypeCompleted",
+    "unlockPolicy": "Reference turn time; remote records require matching camera with stable signal; terminal records require open terminal.",
+    "persistence": "Normal victory merges recovered IDs with prior archive. Failed and accelerated runs do not persist discoveries.",
+    "omega": "locked-until-D0.9"
   }
 }
