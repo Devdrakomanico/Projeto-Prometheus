@@ -1,6 +1,6 @@
 # Projeto Prometheus
 ## Episódio I | O Fim da Humanidade
-**D0.9 — Nível Ômega**
+**D0.10 — Ecos do Fim**
 
 Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrevivência e investigação na estação Borealis-07, em 2027. HTML, CSS e JavaScript sem dependências externas; publicação futura via GitHub Pages.
 
@@ -8,7 +8,7 @@ Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrev
 Na raiz: `python -m http.server 8000` e abra http://localhost:8000. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. A Noite 01 possui um protótipo de sobrevivência acessível pelo briefing, com recursos, seis ameaças físicas, eventos especiais e investigação. O menu Arquivos recuperados abre a galeria permanente. As demais noites permanecem bloqueadas.
 
 ## Salvamento e acessibilidade
-Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT e redução de movimento funcionam; volumes, legendas e sustos são preferências para implementação futura. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal do protótipo registra `prototypeCompleted` e mantém `operatorTrainingCompleted` por compatibilidade, sem liberar outras noites. D0.7 acrescenta `anomalyPrototypeCompleted` e `anomalyChoices` ao concluir um turno normal. D0.8 acrescenta `archiveRecords` e `archivePrototypeCompleted`; nova investigação limpa os registros de progresso, acervo e escolhas, incluindo os novos campos `omegaRecords` e `omegaPriority`.
+Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT, redução de movimento, volumes e legendas de efeitos funcionam; a opção de sustos suaviza o som de derrota. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal do protótipo registra `prototypeCompleted` e mantém `operatorTrainingCompleted` por compatibilidade, sem liberar outras noites. D0.7 acrescenta `anomalyPrototypeCompleted` e `anomalyChoices` ao concluir um turno normal. D0.8 acrescenta `archiveRecords` e `archivePrototypeCompleted`; nova investigação limpa os registros de progresso, acervo e escolhas, incluindo os novos campos `omegaRecords` e `omegaPriority`.
 
 ## Validação D0.2
 Sintaxe JavaScript, normalização de salvamentos e oito verificações de navegação/persistência com DOM e armazenamento simulados passaram. Teste visual e execução em navegador real continuam pendentes.
@@ -65,6 +65,13 @@ Sintaxe JavaScript, normalização de salvamentos e oito verificações de naveg
 - 21 verificações do catálogo, 14 de integração, 9 de interface simulada, 2 de normalização de salvamento e 1 simulação completa aprovadas (47 verificações). Simulação automatizada: 11/11 registros comuns, 10/10 Ômega, prioridade buscar sobreviventes, 17 aproximações repelidas, energia ~52,7%, integridade 64%, ar 100%. Não equivale a teste humano de enigmas.
 - Áudio, arte definitiva, teste visual em navegador real, campanha e finais pendentes. Os documentos incluem alegações e fragmentos não autenticados; novas revelações canônicas ficam reservadas.
 
+## D0.10: Ecos do Fim
+- `audio.js`: síntese original via Web Audio API, sem arquivos externos; ambiente tonal com intensidade dependente de ameaças, energia e silêncio operacional. Sons procedurais de portas, dutos, passos, impactos, isca, gerador, apagão, rádio, câmeras, alarmes, arquivos, vitória, derrota e VHS.
+- Mixagem independente de volume geral, música/ambiente e efeitos. Panorâmica estéreo esquerda/direita quando disponível. Legendas opcionais de efeitos e alertas essenciais preservados. Desativar sustos suaviza o áudio da derrota.
+- Ative o áudio explicitamente no turno; a falta de suporte ou bloqueio de reprodução não impede jogar. Configurações oferecem teste sonoro. Introdução e rádio permitem leitura sintética opcional em português, dependente das vozes disponíveis no navegador; não são gravações de atores.
+- Fitas recebem ruído procedural na reprodução, inclusive na galeria. Pausa, aba oculta, reinício e saída interrompem/mutam áudio e fala conforme o contexto. Sem captura de microfone.
+- 13 verificações de regras/fallback/eventos, 15 verificações de mixagem com API simulada, 11 de integração do turno com DOM e áudio simulados: 39 aprovadas. Sintaxe validada nos scripts alterados. Não houve audição real, medição acústica, teste humano ou validação de vozes no navegador. Trilha musical composta, dublagem gravada, arte definitiva, campanha e finais ainda pendentes.
+
 ## Assets
 Extraia a pasta assets/ do pacote Prometheus_D01_Assets.zip na raiz. O manifesto identifica as imagens e os nomes originais. Os binários não estão neste checkpoint. Não carregar todo o acervo no início; usar carregamento sob demanda. Arte base fixa; portas, luzes e efeitos em camadas. Imagens com datas impressas são referências, não feeds em tempo real.
 
@@ -76,4 +83,4 @@ D0.1 estrutura e dados; D0.2 menu e configurações; D0.3 escritório e relógio
 Cinco noites de 8–12 min (provisório), sexta bônus. Finais Extinção, Renascimento e Evolução. Nenhum final canônico definido para o segundo episódio.
 
 ## Pendências
-Revisão de arte e cronologia, depósito CAM 07, camadas de portas abertas, representação E-03 (usar prancha), áudio, acessibilidade, teste real no navegador e campanha. Não considerar referências estáticas como gameplay concluído.
+Revisão de arte e cronologia, depósito CAM 07, camadas de portas abertas, representação E-03 (usar prancha), validação acústica e visual, acessibilidade, teste real no navegador e campanha. Não considerar referências estáticas como gameplay concluído.
