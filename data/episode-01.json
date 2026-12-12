@@ -1,5 +1,5 @@
 {
-  "version": "D0.12",
+  "version": "Beta 0.1.1",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -384,5 +384,14 @@
       "canon": "unselected",
       "teaserOnly": true
     }
+  },
+  "interface": {
+    "layout": "hud.css",
+    "desktop": "Fixed viewport, resource HUD, flexible scene, persistent operational dock, critical feedback strip",
+    "campaign": "Compact 3x2 night selection, separate briefing",
+    "archive": "Internal scrollable stage panel",
+    "smallScreens": "Responsive compact controls with internal overflow",
+    "windowsLauncher": "INICIAR.bat",
+    "validation": "Structural and simulated interactions; real browser viewport measurements pending"
   }
 }
