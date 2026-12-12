@@ -1,5 +1,5 @@
 {
-  "version": "D0.11",
+  "version": "D0.12",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -323,7 +323,7 @@
         "evolution"
       ],
       "unlockPolicy": "Sequential puzzles require recovered common records. Solve during a powered normal or test turn with archive open. Only a normal victory persists discoveries and priority; gallery is read-only.",
-      "notes": "Fictional authentication in client-side JavaScript, not real encryption. Priority prepares endings, does not trigger them."
+      "notes": "Fictional authentication in client-side JavaScript. Priority contributes to final outcome on normal night 5 victory."
     }
   },
   "audio": {
@@ -363,6 +363,26 @@
     "documentAvailability": "First night assigned by historical arc; earlier records remain recoverable",
     "balance": "Profiles in campaign.js are authoritative; timings and resource consumption scaled per night.",
     "legacy": "Prototype flags and archives preserved; campaign victories begin at night 1.",
-    "endings": "Pending D0.12"
+    "endings": "Awarded on normal victory of night 5. Replaying night 5 allows other outcomes. Night 6 independent."
+  },
+  "narrativeEndings": {
+    "engine": "endings.js",
+    "gallery": "endings.html",
+    "fields": [
+      "endingsUnlocked",
+      "lastEnding",
+      "bonusCompleted"
+    ],
+    "conditions": {
+      "extinction": "Default normal night 5 victory when other conditions are not fulfilled, or priority truth",
+      "rebirth": "All ten Omega files, survivors priority, P-007 and VHS-03",
+      "evolution": "All ten Omega files, evolution priority, P-005 and VHS-02, X-00a:respond"
+    },
+    "sequence": "Four captioned frames per ending, manual or automatic playback, optional procedural audio and browser speech, credits",
+    "episode2": {
+      "year": 2077,
+      "canon": "unselected",
+      "teaserOnly": true
+    }
   }
 }
