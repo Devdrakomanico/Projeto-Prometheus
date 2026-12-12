@@ -1,14 +1,14 @@
 # Projeto Prometheus
 ## Episódio I | O Fim da Humanidade
-**D0.5 — Energia Vital**
+**D0.6 — Eles Estão Aqui**
 
 Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrevivência e investigação na estação Borealis-07, em 2027. HTML, CSS e JavaScript sem dependências externas; publicação futura via GitHub Pages.
 
 ## Executar
-Na raiz: `python -m http.server 8000` e abra http://localhost:8000. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. A Noite 01 possui um turno de treinamento acessível pelo briefing; a campanha com ameaças ainda não está disponível.
+Na raiz: `python -m http.server 8000` e abra http://localhost:8000. O menu D0.2 oferece introdução em quatro registros textuais, seleção de noites, briefing, créditos, configurações e diagnóstico. A Noite 01 possui um protótipo de sobrevivência acessível pelo briefing, com recursos e quatro infectados. As demais noites permanecem bloqueadas.
 
 ## Salvamento e acessibilidade
-Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT e redução de movimento funcionam; volumes, legendas e sustos são preferências para implementação futura. O menu tem fallback gráfico quando o pacote não foi extraído. O treinamento registra apenas `operatorTrainingCompleted`, sem liberar outras noites. Nova investigação limpa esse registro.
+Dados locais versionados em `prometheus.ep1.v1`. Continuar é liberado ao concluir ou pular a introdução. Nova investigação reinicia o progresso mediante confirmação quando a introdução foi concluída, preservando preferências. CRT e redução de movimento funcionam; volumes, legendas e sustos são preferências para implementação futura. O menu tem fallback gráfico quando o pacote não foi extraído. A conclusão normal do protótipo registra `prototypeCompleted` e mantém `operatorTrainingCompleted` por compatibilidade, sem liberar outras noites. Nova investigação limpa ambos os registros.
 
 ## Validação D0.2
 Sintaxe JavaScript, normalização de salvamentos e oito verificações de navegação/persistência com DOM e armazenamento simulados passaram. Teste visual e execução em navegador real continuam pendentes.
@@ -33,6 +33,14 @@ Sintaxe JavaScript, normalização de salvamentos e oito verificações de naveg
 - Apagão derruba câmeras, abre portas e reduz integridade e ar. Sem recuperação em 20 segundos de referência, ou ao esgotar ar/integridade, o turno falha. Alertas visuais ativos; áudio ainda pendente.
 - Modo teste de 30 s escala os recursos em relação ao turno de 600 s e não salva conclusão. Pausa interrompe também consumo e reinício. A derrota não desbloqueia noites.
 - 20 verificações de lógica e 20 de interação simulada passaram. Validação sintática concluída; teste visual em navegador real e calibração de dificuldade pendentes. Os valores de equilíbrio estão documentados no JSON, mas ainda são constantes equivalentes no código. Infectados ainda não implementados.
+
+## D0.6: inteligência dos infectados
+- Quatro ameaças com estados de espera, movimentação, aproximação e recuo, rotas conectadas às câmeras, tempo de reação e ataques repetidos.
+- E-01 Febril aproxima-se pelo oeste; E-02 Deformado pelo leste, causando 9 pontos de dano à integridade quando repelido; M-02 Rastejante usa o duto; E-03 Reconstruído alterna entradas e pode ser atrasado por observação em sinal estável, até 8 segundos por nó.
+- Alertas textuais e indicadores de entrada, silhuetas esquemáticas no CCTV e identificação em sinal estável. Defenda com A/D/B após recolher o monitor. Sem defesa, invasão encerra o turno.
+- As ameaças avançam durante monitoramento e reinicialização do gerador; pausas congelam IA e recursos. Modo teste agora dura 120 s, sem salvar vitória. Turno normal de 600 s.
+- 18 verificações de lógica, 12 de interação em DOM simulado e 3 simulações completas com passos de 0,2/0,5/1 s aprovadas. Nas três simulações, 13 aproximações repelidas, energia final ~63%, integridade 64%, ar 100%, usando defesas sob demanda e luz desligada. Não equivale a teste humano.
+- IA determinística, silhuetas provisórias, equilíbrio e validação em navegador real pendentes. D0.7 acrescentará anomalias. Campanha completa e dificuldade progressiva ficam para D0.11.
 
 ## Assets
 Extraia a pasta assets/ do pacote Prometheus_D01_Assets.zip na raiz. O manifesto identifica as imagens e os nomes originais. Os binários não estão neste checkpoint. Não carregar todo o acervo no início; usar carregamento sob demanda. Arte base fixa; portas, luzes e efeitos em camadas. Imagens com datas impressas são referências, não feeds em tempo real.
