@@ -8,7 +8,7 @@ const nights=[
 {number:3,title:'A Guerra dos Mortos',duration:600,enemies:all,events:[],speed:1,warning:1,damage:1,energy:1,consumption:1,brief:'2023–2024. Os relatos Beta coincidem com ataques pesados. Use a isca e controle o ruído.'},
 {number:4,title:'O Paciente 000.1',duration:660,enemies:all,events:events.slice(0,3),speed:1.08,warning:.95,damage:1,energy:.95,consumption:1.05,brief:'2025. Sabotagens e pedidos de acesso suspeitos. Uma voz afirma lembrar-se do gelo.'},
 {number:5,title:'O Fim da Humanidade',duration:720,enemies:all,events,speed:1.16,warning:.88,damage:1,energy:.90,consumption:1.12,brief:'2026–2027. Todas as ameaças estão ativas. Recupere os últimos registros e decida sua prioridade Ômega.'},
-{number:6,title:'Protocolo Ômega',duration:720,enemies:all,events,speed:1.30,warning:.78,damage:1.05,energy:.80,consumption:1.20,brief:'Turno secreto. Recursos reduzidos e aproximações mais frequentes. Nenhum novo final nesta versão.'}
+{number:6,title:'Protocolo Ômega',duration:720,enemies:all,events,speed:1.30,warning:.78,damage:1.05,energy:.80,consumption:1.20,brief:'Turno secreto. Recursos reduzidos e aproximações mais frequentes. Desafio bônus independente dos três destinos.'}
 ];
 const documentNight={'P-001':1,'P-002':1,'VHS-01':1,'P-003':2,'P-004':3,'P-005':4,'VHS-02':4,'P-006':5,'P-007':5,'P-008':5,'VHS-03':5};
 function completed(raw){const set=new Set(Array.isArray(raw)?raw:[]);const result=[];for(let i=1;i<=6;i++){if(!set.has(i))break;result.push(i)}return result}
