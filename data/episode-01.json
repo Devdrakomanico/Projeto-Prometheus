@@ -1,5 +1,5 @@
 {
-  "version": "D0.10",
+  "version": "D0.11",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -8,7 +8,7 @@
   "night": {
     "startHour": 0,
     "endHour": 6,
-    "durationSeconds": 600
+    "durationSeconds": 480
   },
   "cameras": [
     {
@@ -100,8 +100,9 @@
     "night": 1,
     "enabled": true,
     "acceleratedSeconds": 120,
-    "completionField": "archivePrototypeCompleted",
-    "unlockCampaign": false
+    "completionField": null,
+    "unlockCampaign": false,
+    "notes": "Teste acelerado de 120 s para qualquer noite liberada, sem progresso."
   },
   "surveillance": {
     "enabled": true,
@@ -146,7 +147,7 @@
     "notes": "Valores provisórios. O modo teste de 120 s acelera recursos e IA proporcionalmente. Constantes equivalentes ainda estão no código."
   },
   "enemies": {
-    "mode": "prototype",
+    "mode": "campaign",
     "referenceDurationSeconds": 600,
     "types": [
       {
@@ -344,5 +345,24 @@
     "accessibility": "Optional captions for effects, essential visual warnings retained, reduced defeat sound when jumpscares disabled",
     "lifecycle": "Pause, hidden tab, restart and page exit stop or mute sounds",
     "assets": "No downloaded sound files; VHS reconstructed text with synthesized noise"
+  },
+  "campaign": {
+    "engine": "campaign.js",
+    "count": 5,
+    "bonus": 6,
+    "progress": "completedNights",
+    "bonusRequires": "Five normal victories and all ten preserved Omega files",
+    "durations": [
+      480,
+      540,
+      600,
+      660,
+      720,
+      720
+    ],
+    "documentAvailability": "First night assigned by historical arc; earlier records remain recoverable",
+    "balance": "Profiles in campaign.js are authoritative; timings and resource consumption scaled per night.",
+    "legacy": "Prototype flags and archives preserved; campaign victories begin at night 1.",
+    "endings": "Pending D0.12"
   }
 }
