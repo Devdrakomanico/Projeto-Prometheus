@@ -1,5 +1,5 @@
 {
-  "version": "Beta 0.1.1",
+  "version": "Beta 0.1.2",
   "episode": 1,
   "setting": {
     "year": 2027,
@@ -393,5 +393,18 @@
     "smallScreens": "Responsive compact controls with internal overflow",
     "windowsLauncher": "INICIAR.bat",
     "validation": "Structural and simulated interactions; real browser viewport measurements pending"
+  },
+  "art": {
+    "manifest": "assets/gameplay/borealis-manifest.json",
+    "photoAssets": 7,
+    "cameraPhotos": 6,
+    "schematicCameras": [
+      "07"
+    ],
+    "totalBytes": 419300,
+    "officeAspectRatio": "16:9",
+    "doorTreatment": "Independent approximate masks aligned to a single photographic base",
+    "fallback": "Schematic per scene or camera on missing image or error",
+    "notes": "Original project art; not live recordings. Creature silhouettes remain provisional."
   }
 }
