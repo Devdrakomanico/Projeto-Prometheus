@@ -1,0 +1,65 @@
+{
+  "version": "Beta 0.1.2",
+  "entries": [
+    {
+      "path": "assets/gameplay/office/base.webp",
+      "source": "a_cinematic_hyper_realistic_dark_and_gritty_indu.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 67264,
+      "gitBlob": "e806b736eee2fb08eeeaddb63c7169c8dfea3d75"
+    },
+    {
+      "path": "assets/gameplay/cameras/cam-01-east.webp",
+      "source": "a_creepy_cinematic_cctv_style_view_of_an_industri.png",
+      "width": 1000,
+      "height": 722,
+      "bytes": 60432,
+      "gitBlob": "397ff72a23ec17b0397b35e09728a68c550ad7b1"
+    },
+    {
+      "path": "assets/gameplay/cameras/cam-02-west-reference.webp",
+      "source": "a_grainy_eerie_cctv_surveillance_style_image_of_a.png",
+      "width": 1000,
+      "height": 507,
+      "bytes": 54094,
+      "gitBlob": "931e3f11493615f0b337e03b16596ccaddb72243"
+    },
+    {
+      "path": "assets/gameplay/cameras/cam-03-vent.webp",
+      "source": "a_gritty_grainy_low_light_cctv_analog_video_styl.png",
+      "width": 1000,
+      "height": 563,
+      "bytes": 49476,
+      "gitBlob": "17a602b29d296c45a157f4f995c9266d83214cf0"
+    },
+    {
+      "path": "assets/gameplay/cameras/cam-04-generator.webp",
+      "source": "a_grainy_dark_greenish_black_night_vision_cctv.png",
+      "width": 1000,
+      "height": 750,
+      "bytes": 74634,
+      "gitBlob": "76c06d248ea17bcb6c7f7a24e6925c01285a07bf"
+    },
+    {
+      "path": "assets/gameplay/cameras/cam-05-lab-reference.webp",
+      "source": "a_grainy_bluish_gray_cctv_monitor_style_image_of.png",
+      "width": 1000,
+      "height": 657,
+      "bytes": 66442,
+      "gitBlob": "b1eb03a8619470dc271e6a26e48fea6aa133fdbd"
+    },
+    {
+      "path": "assets/gameplay/cameras/cam-06-exterior-reference.webp",
+      "source": "a_cinematic_gritty_icy_night_scene_with_a_cold_b.png",
+      "width": 1000,
+      "height": 563,
+      "bytes": 46958,
+      "gitBlob": "9fe6536e9fc2ab1e504c36ab92cf057428912ab9"
+    }
+  ],
+  "missing": [
+    "CAM 07 — depósito, modo esquemático"
+  ],
+  "notes": "Artes originais do projeto, selecionadas visualmente entre 147 PNGs; WebP qualidade 80. Algumas imagens recortadas para reduzir registros sobrepostos. Portas: máscaras visuais aproximadas sobre base única; não são animações filmadas."
+}
