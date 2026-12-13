@@ -1,6 +1,6 @@
 # Projeto Prometheus
 ## Episódio I | O Fim da Humanidade
-**Beta 0.1.1 | HUD Total**
+**Beta 0.1.2 | A Estação Borealis**
 
 Jogo de ficção survival/analog horror em navegador, com cinco noites de sobrevivência e investigação na estação Borealis-07, em 2027. HTML, CSS e JavaScript sem dependências externas; publicação futura via GitHub Pages.
 
@@ -94,6 +94,13 @@ Sintaxe JavaScript, normalização de salvamentos e oito verificações de naveg
 - `INICIAR.bat` inicia servidor local ligado apenas a 127.0.0.1:8765. Requer Python 3; não testado em Windows. A tela identifica abertura por file:// quando a configuração falha. O armazenamento é por origem do navegador; progresso de file:// ou porta antiga não migra automaticamente.
 - 12 verificações estruturais/sintáticas, 6 de navegação simulada e 13 de interação HUD simulada aprovadas (31). Alvos de viewport: 1366x768, 1600x900, 1920x1080, com adaptação compacta; medições visuais reais ainda pendentes, pois o ambiente de testes não conseguiu baixar o repositório para o Chromium local. Em telas pequenas, rolagem interna pode ser necessária. Arte e proporção da cena ainda provisórias; não altera mecânicas nem regras de progressão.
 - Próximo: testar em navegador real, ajustar proporções e integrar artes. Galeria de arquivos e finais fora do turno ainda usam seus layouts anteriores, com rolagem permitida.
+
+## Beta 0.1.2: A Estação Borealis
+- Seleção visual das 147 artes originais: central, corredor leste, corredor oeste, ventilação, gerador, laboratório e exterior. Sete WebP efetivamente publicados em main, 419.300 bytes no total, hashes Git conferidos após publicação. Manifesto em `assets/gameplay/borealis-manifest.json`. Não é necessário baixar um pacote separado.
+- A central usa uma única base de 1280x720, enquadrada em 16:9 sem deformação. Máscaras independentes simulam portas abertas sobre a foto; portas fechadas usam a própria fotografia, com indicadores de estado e ameaça. Alinhamento aproximado, sem animações fotográficas de abertura. Efeitos de luz/apagão e HUD preservados.
+- CAM 01–06 usam imagens de ambiente; alguns registros foram recortados para reduzir inscrições antigas. CAM 07 (depósito) permanece esquemática, por falta de arte específica. Silhuetas dinâmicas dos inimigos continuam provisórias; próxima fase visual. As cenas não são vídeo ao vivo.
+- Carregamento sob demanda, fallback por arquivo, proteção contra callbacks de câmeras antigas, caminhos locais mesmo se fetch da configuração falhar. Menu e briefing exibem a central.
+- 7 verificações estruturais, 15 interações de estado simuladas e 7 verificações de integridade de arquivos aprovadas. Teste isolado das regras de enquadramento no Chromium passou em 1366x640, 1366x768, 1600x900 e 1920x1080 (proporção 16:9, cena contida, sem scroll externo no protótipo de teste, estados de porta e monitor). Não é teste do jogo completo; download do repositório para o navegador local indisponível. Validação humana de gameplay e artes restantes pendentes.
 
 ## Assets
 Extraia a pasta assets/ do pacote Prometheus_D01_Assets.zip na raiz. O manifesto identifica as imagens e os nomes originais. Os binários não estão neste checkpoint. Não carregar todo o acervo no início; usar carregamento sob demanda. Arte base fixa; portas, luzes e efeitos em camadas. Imagens com datas impressas são referências, não feeds em tempo real.
