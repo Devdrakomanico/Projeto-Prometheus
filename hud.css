@@ -99,3 +99,32 @@ body.hud-menu .shell{width:min(1440px,100%);height:100vh;height:100dvh;margin:0 
 .hud-game .overlay p{margin:8px 0}
 @media(max-height:680px) and (min-width:761px){:root{--hud-pad:8px;--hud-gap:5px}.hud-menu #app{padding:12px 18px}.hud-menu .mast,.hud-menu footer{padding:6px 12px}.hud-menu .hero .menu button{min-height:33px}.hud-menu .night{padding:8px}.hud-menu .night-grid{gap:6px}.hud-game .side-console{gap:4px;padding:6px}.hud-game .action-dock button{min-height:28px;padding:4px 6px}.hud-game .stat{padding:4px 7px}.hud-game header h1{font-size:16px}.hud-game .anomaly-panel{font-size:10px}.hud-game .feedback .threat-alert,.hud-game .feedback .resource-alert{padding:4px 6px}}
 @media(max-width:760px){:root{--hud-pad:6px;--hud-gap:5px}.hud-menu .hero,.hud-menu .brief-grid{grid-template-columns:1fr;gap:9px}.hud-menu .hero .art{order:0;max-height:24vh}.hud-menu .night-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto)}.hud-menu #app[data-screen=nights]{display:block}.hud-menu .night{padding:8px}.hud-game .workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,42%)}.hud-game .side-console{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:4px;gap:4px}.hud-game .dock-heading{grid-column:1/-1}.hud-game .action-dock{overflow:auto;align-content:start;gap:3px}.hud-game .action-dock button{min-height:27px;padding:4px;font-size:10px}.hud-game .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.hud-game .stat{display:block;padding:3px 5px}.hud-game .stat small{font-size:9px}.hud-game .stat strong{font-size:16px}.hud-game header h1{font-size:14px}.hud-game .system-controls{justify-content:flex-start;gap:3px}.hud-game .system-controls button,.hud-game .system-controls a{font-size:10px;padding:4px;min-height:25px}.hud-game .feedback{grid-template-columns:1fr;gap:3px}.hud-game .feedback .threat-alert,.hud-game .feedback .resource-alert{font-size:10px;padding:3px 5px}.hud-game .status-strip{grid-template-columns:1fr auto}.hud-game #audio-caption{grid-column:1/2}.hud-game #log{display:none}.hud-game .monitor-body{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);grid-template-rows:minmax(0,1fr)}.hud-game .monitor{padding:4px}.hud-game .monitor-head strong{font-size:10px}.hud-game .cam-map button{font-size:9px;padding:2px}.hud-game .map-panel small{font-size:9px}}
+
+/* Beta 0.1.2 | Borealis-07. Keep world coordinates stable at every viewport. */
+.hud-game .stage{container-type:size;background:#070c09}
+.hud-game .scene-world{position:absolute;inset:0;margin:auto;width:min(100%,177.777778cqh);height:min(100%,56.25cqw);isolation:isolate;overflow:hidden;background:#111915}
+.hud-game .scene-world>svg,.hud-game .scene-world>#office{width:100%;height:100%;object-fit:contain}
+.hud-game .stage.monitor-open .scene-world{visibility:hidden}
+.hud-game .scene-world.photo>svg{visibility:hidden}
+.hud-game .scene-world.photo .door{top:16.4%;bottom:17.5%;width:13.5%;background:transparent;border:0;overflow:visible}
+.hud-game .scene-world.photo .door.west{left:1%}
+.hud-game .scene-world.photo .door.east{right:1%}
+.hud-game .scene-world.photo .door .panel{display:none}
+.hud-game .scene-world.photo .door::before{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 65% 38%,#17261d 0%,#080e0a 35%,#020503 80%);clip-path:polygon(10% 8%,87% 19%,87% 88%,10% 99%);transition:opacity .22s ease}
+.hud-game .scene-world.photo .door.east::before{clip-path:polygon(13% 19%,90% 8%,90% 99%,13% 88%);background:radial-gradient(ellipse at 35% 38%,#17261d 0%,#080e0a 35%,#020503 80%)}
+.hud-game .scene-world.photo .door:not(.closed)::before{opacity:1}
+.hud-game .scene-world.photo .door-label{left:0;right:0;bottom:-5%;font-size:clamp(8px,1.2vw,12px);border:1px solid #6e8b74;background:#090f0de8;padding:3px 1px;white-space:nowrap;color:#a9d8b1}
+.hud-game .scene-world.photo .door.closed .door-label{color:#efaca2;border-color:#a95f58;background:#1d1112e8}
+.hud-game .scene-world.photo .door.threatened{outline:none}
+.hud-game .scene-world.photo .door.threatened .door-label{color:#ffd0c8;background:#4c1e1e;border-color:#e78b81}
+.hud-game .scene-world.photo .shade.dark{background:#000c}
+.hud-game .stage.blackout .scene-world.photo .shade{background:#000e}
+.hud-game .feed{container-type:size}
+.hud-game .feed>svg,.hud-game .feed #feed-image img{inset:0;margin:auto;width:min(100%,177.777778cqh);height:min(100%,56.25cqw);object-fit:contain}
+.hud-game .feed #feed-image img{object-fit:contain}
+.hud-game .feed.photo-feed{background:#070c09}
+.hud-game .feed.photo-feed #feed-drawing{visibility:hidden}
+.hud-game .feed .infected-layer{z-index:2}
+.hud-game .feed .feed-info,.hud-game .feed .feed-caption{z-index:4}
+.hud-game .feed .feed-scan,.hud-game .feed .feed-noise{z-index:3}
+.hud-game .screen-label{font-size:clamp(8px,1vw,12px)}
